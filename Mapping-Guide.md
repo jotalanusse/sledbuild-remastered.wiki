@@ -1,7 +1,7 @@
 # Mapping Guide:
 Welcome to the mapping guide for SBR, here you will learn all the necessary things for creating a compatible map that works correctly with SledBuild Remastered!
 
-## Overview: 
+## Overview
 Creating a map for SBR is **very easy**, here's a list of all the things you will need to know while making your map:
 - Teams
 - Stages
@@ -49,7 +49,7 @@ Waiting -> Starting -> Racing -> Waiting -> ...
 
 ***
 
-## Starting zones:
+## Starting zones
 The start zone (or starting zones), is where players must be in order to **participate in the upcoming race**, you can have as many starting zones as you like, and there must always be **at least one**.
 
 | Item | Type | Class | Name | Identified by | Texture |
@@ -74,7 +74,7 @@ Tips:
 
 ***
 
-## Finish zones:
+## Finish zones
 The finish zone (or finish zones), is what players must touch in order to **finish the race**, you can have multiple finish zones, and there must always be **at least one**.
 
 | Item | Type | Class | Name | Identified by | Texture |
@@ -95,7 +95,7 @@ Tips:
 
 ***
 
-## Gates:
+## Gates
 Gates are the **physical barriers** that keep the players from going into the racing track when they are not supposed to, you can have as many gates as you want, and you must always have **at least one**.
 
 | Item | Type | Class | Name | Identified by | Texture |
@@ -110,7 +110,7 @@ Tips:
 
 ***
 
-## Pushers:
+## Pushers
 Just as the name suggests, pushers **push the sleds once the race starts**, this is necessary to give racers that little help to get moving and into the racing track. You can have as many pushers as you want, but you must have **at least one**.
 
 | Item | Type | Class | Name | Identified by | Texture |
@@ -125,7 +125,7 @@ Tips:
 
 ***
 
-## Spawns:
+## Spawns
 Spawns are the **places where players will be teleported** when finishing the race, or when the race ends. You can have as many spawns as you want, and must have **at least one**. Though I recommend having a minimum of **6 to 8 spawns** so players don't get crammed into a single spawn when finishing the race at the same time.
 
 Spawns have a very interesting **optional** feature. Usually spawns are named `sbr_spawn` and the gamemode doesn't differentiate between them. When it's time to teleport a player it will choose one at random and thats it. But if you want, you can add up to **3 specific spawns** to your map, and the gamemode will use them instead of the random ones. These spawns are called `sbr_spawn_1`, `sbr_spawn_2` and `sbr_spawn_3` (you can use some, all, or none). And if present they **will be used to teleport the podium finishers** of the current race.
@@ -138,4 +138,3 @@ Tips:
 - Make sure to have enough spawns so sleds don't end up all in the same one.
 - Make use of the specific spawns to give your map a more polished look.
 - Remember that specific spawns are **optional**, you don't have to use them. And they don't replace the random spawns, they are used in addition to them.
-
