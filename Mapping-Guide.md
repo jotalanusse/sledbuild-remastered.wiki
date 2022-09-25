@@ -1,7 +1,6 @@
-# Mapping Guide:
+# Introduction
 Welcome to the mapping guide for SBR, here you will learn all the necessary things for creating a **compatible map** that works correctly with SledBuild Remastered!
 
-## Introduction
 This guide is intended for people who **already have some basic knowledge** on how to create maps, and want to create a map for SBR. This guide **won't cover the basics of mapping**, so if you are new to mapping I recommend you to start from the beginning and learn the basics.
 
 For this guide I will be using **Hammer++** as it is my editor of choice, but you can use any editor you want as long as it supports the **Source 2013 SDK**.
