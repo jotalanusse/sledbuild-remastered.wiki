@@ -3,7 +3,7 @@ Welcome to the mapping guide for SBR, here you will learn all the necessary thin
 
 This guide is intended for people who **already have some basic knowledge** on how to create maps, and want to create a map for SBR. This guide **won't cover the basics of mapping**, so if you are new to mapping I recommend you to start from the beginning and learn the basics.
 
-For this guide I will be using **Hammer++** as it is my editor of choice, but you can use any editor you want as long as it supports the **Source 2013 SDK**.
+For this guide I will be using **Hammer++** as it is my editor of choice, but you can use any editor you want as long as it supports the **Source 2013 SDK**. All editor screenshots will be taken from Hammer++.
 
 SledBuild Remastered or SBR for short, will filter all the maps that start with `sbr_` while selecting maps in the main menu, so I highly recommend that your map starts with that prefix so players can find SBR compatible maps easily. Now the first thing you need to do is to create a new map and name it `sbr_your_map_name_here`.
 
@@ -14,11 +14,13 @@ You can design your map however you want, SBR just requires a few things in orde
 ## Overview
 Creating a map for SBR is quite simple, here's a list of all the things you will need to know while making your map:
 
+**Concepts** are some things that are good to know before starting to map, they just explain how a couple of things work in SBR. They are pretty straight forward, so I won't go into much detail with them.
+
 **Concepts:**
 - Teams
 - Stages
 
-**Concepts** are some things that are good to know before starting to map, they just explain how a couple of things work in SBR. They are pretty straight forward, so I won't go into much detail with them.
+**Items** are the things that you will need to **place in your map**, they are the things that **make SBR work**. They can be either an **entity** or a **brush tied to an entity** (if you are unfamiliar with either of these terms, I recommend you to read the Valve Developer Wiki). But for **grouping and simplicity** I will be referring to them as items.
 
 **Items:**
 - Starting zones
@@ -26,8 +28,6 @@ Creating a map for SBR is quite simple, here's a list of all the things you will
 - Gates
 - Pushers
 - Spawns
-
-**Items** are the things that you will need to **place in your map**, they are the things that **make SBR work**. They can be either an **entity** or a **brush tied to an entity** (if you are unfamiliar with either of these terms, I recommend you to read the Valve Developer Wiki). But for **grouping and simplicity** I will be referring to them as items.
 
 Because of how Hammer works, some map items are **referenced by their class** in the SBR code, while others are **referenced by their name**. As a general rule, zones are referenced by class, the rest are referenced by name. This is not important to you, but it will make some configurations different from the others, so you just have to keep that in mind.
 
@@ -40,12 +40,20 @@ On each section you will find a table with all the **necessary information for e
 - **Identified by:** This will tell you if the item is **referenced by name or class** (not important).
 - **Texture:** This is a **recommended texture** for the item, in case that it is a brush.
 
-Below you will find an **example 2D map** of how items are **supposed to be placed** if seen from the side, this is just for reference, you can place them however you want as long as they **follow the intended functionality of each item**. Use this while reading the guide to understand the role of each item better.
+Each item will also have a **3D editor view screenshot** taken from the example map `sbr_example`.
 
-2D reference map seen from the side:
+Below you will find a **2D example map** and a **3D editor view example screenshot** of how items are **supposed to be placed** in your map, this is just for reference, you can place them however you want as long as they **follow the intended functionality of each item**. Use these examples while reading the guide to understand the role of each item better.
+
+**2D example map (seen from the side):**
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/15149468/192167430-7e61a792-0de8-4c4f-9c91-fe44dc5fff9f.png" alt="2D reference map seen from the side"/>
+  <img src="https://user-images.githubusercontent.com/15149468/192167430-7e61a792-0de8-4c4f-9c91-fe44dc5fff9f.png" alt="2D example map (seen from the side)"/>
+</p>
+
+**3D editor view example map:**
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/15149468/192170979-39d084b7-6cfd-48e9-908d-6bf34d0d02a8.png" alt="3D editor view example map"/>
 </p>
 
 ***
@@ -86,6 +94,11 @@ The start zone (or starting zones), is where players must be in order to **parti
 |---|---|---|---|---|---|
 | Start Zone | Brush TTE | **sbr_start_zone** | - | Class | trigger |
 
+**3D editor view example:**
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/15149468/192171214-06a2e3dc-9907-4a1c-a900-9a29bc8b45b8.png" alt="3D editor view example of a starting zone"/>
+</p>
 
 Every time a player enters a starting zone, they will be put in the **racing team**, and every time they leave, they will be put in the **building team**.
 
@@ -111,6 +124,12 @@ The finish zone (or finish zones), is what players must touch in order to **fini
 |---|---|---|---|---|---|
 | Finish Zone | Brush TTE | **sbr_finish_zone** | - | Class | trigger |
 
+**3D editor view example:**
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/15149468/192171255-42b1ade0-2619-4566-9045-ceaff0d3e21d.png" alt="3D editor view example of a finish zone"/>
+</p>
+
 When a player that is racing touches a finish zone, they will **finish the race**. Soon after, they will be teleported back to spawn. Empty sleds that touch the finish zone will also be teleported back to spawn, to be retrieved by their respective owners.
 
 **When touching a finish zone:**
@@ -132,6 +151,12 @@ Gates are the **physical barriers** that keep the players from going into the ra
 |---|---|---|---|---|---|
 | Gate | Brush TTE | func_brush | **sbr_gate** | Name | - |
 
+**3D editor view example:**
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/15149468/192171267-020145f9-211e-40de-b3ff-d52691754952.png" alt="3D editor view example of a gate"/>
+</p>
+
 Gates are only open during the **starting stage**, then they are closed during the whole duration of the race, and during the waiting time after it.
 
 **Tips:**
@@ -146,6 +171,12 @@ Just as the name suggests, pushers **push the sleds forward once the race starts
 | Item | Type | Class | Name | Identified by | Texture |
 |---|---|---|---|---|---|
 | Pusher | Brush TTE | trigger_push | **sbr_pusher** | Name | trigger |
+
+**3D editor view example:**
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/15149468/192171287-e99b54f8-a7f5-4e30-9c14-4281aa42d090.png" alt="3D editor view example of a pusher"/>
+</p>
 
 Pushers are only enabled during the **starting stage**. Then they are turned off.
 
@@ -162,6 +193,12 @@ Spawns are the **places where players will be teleported** when finishing the ra
 | Item | Type | Class | Name | Identified by | Texture |
 |---|---|---|---|---|---|
 | Spawn | Entity | info_target | **sbr_spawn** | Name | - |
+
+**3D editor view example:**
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/15149468/192171305-78192225-b38b-4068-8ce8-7d41a585f5d1.png" alt="3D editor view example of a spawn"/>
+</p>
 
 Spawns have a very interesting **optional** feature. Usually spawns are named `sbr_spawn` and the gamemode doesn't differentiate between them, when it's time to teleport a player it will just choose one at random and that's it. But if you want, you can add up to **3 specific spawns** to your map. These spawns are called `sbr_spawn_1`, `sbr_spawn_2` and `sbr_spawn_3` (you can use some, all, or none). And if present they **will be used to teleport the podium finishers** of the current race. So the 1st player will go to `sbr_spawn_1`, the 2nd to `sbr_spawn_2` and so on. This is intended to allow you to give your map more interesting spawns.
 
