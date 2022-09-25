@@ -1,31 +1,38 @@
 # Mapping Guide:
-Welcome to the mapping guide for **SBR**, here you will learn all the **necessary things** for creating a **compatible map** that works correctly with SledBuild Remastered!
+Welcome to the mapping guide for SBR, here you will learn all the necessary things for creating a **compatible map** that works correctly with SledBuild Remastered!
 
 ## Introduction
 This guide is intended for people who **already have some basic knowledge** on how to create maps, and want to create a map for SBR. This guide **won't cover the basics of mapping**, so if you are new to mapping I recommend you to start from the beginning and learn the basics.
 
 For this guide I will be using **Hammer++** as it is my editor of choice, but you can use any editor you want as long as it supports the **Source 2013 SDK**.
 
-***
+SledBuild Remastered or SBR for short, will filter all the maps that start with `sbr_` while selecting maps in the main menu, so I highly recommend that your map starts with that prefix so players can find SBR compatible maps easily. Now the first thing you need to do is to create a new map and name it `sbr_your_map_name_here`.
 
-## Map Requirements
-**SledBuild Remastered** or **SBR** for short, will filter all the maps that start with `sbr_`, the gamemode will also run a compatibility check when loading a map to avoid unexpected behavior. So the first thing you need to do is to create a new map and name it `sbr_your_map_name_here`.
+You can design your map however you want, SBR just requires a few things in order to work correctly. So let's get started!
 
 ***
 
 ## Overview
-Creating a map for SBR is **very easy**, here's a list of all the things you will need to know while making your map:
+Creating a map for SBR is quite simple, here's a list of all the things you will need to know while making your map:
+
+**Concepts:**
 - Teams
 - Stages
+
+**Concepts** are some things that are good to know before starting to map, they just explain how a couple of things work in SBR. They are pretty straight forward, so I won't go into much detail with them.
+
+**Items:**
 - Starting zones
 - Finish zones
 - Gates
 - Pushers
 - Spawns
 
-Because of how Hammer works, some map items are **referenced by their class**, while others are **referenced by their name**. As a general rule, zones are referenced by class, the rest are referenced by name.
+**Items** are the things that you will need to **place in your map**, they are the things that **make SBR work**. They can be either an **entity** or a **brush tied to an entity** (if you are unfamiliar with either of these terms, I recommend you to read the Valve Developer Wiki). But for **grouping and simplicity** I will be referring to them as items.
 
-On each section you will find a table with all the **necessary information for each item**, and a detailed explanation of how to use them. That table will look like this:
+Because of how Hammer works, some map items are **referenced by their class** in the SBR code, while others are **referenced by their name**. As a general rule, zones are referenced by class, the rest are referenced by name. This is not important to you, but it will make some configurations different from the others, so you just have to keep that in mind.
+
+On each section you will find a table with all the **necessary information for each item** and any extra information that you will need, also there is a detailed explanation of **how to use them** and **what do they do**. That table will look like this:
 
 - **Item:** The name of the item, this is **purely for reference**.
 - **Type:** The type of item, can be an **entity** or a **brush tied to an entity** (Brush TTE for short).
@@ -33,6 +40,14 @@ On each section you will find a table with all the **necessary information for e
 - **Name:** This will tell you what **name** the item must have.
 - **Identified by:** This will tell you if the item is **referenced by name or class** (not important).
 - **Texture:** This is a **recommended texture** for the item, in case that it is a brush.
+
+Below you will find an **example 2D map** of how items are **supposed to be placed** if seen from the side, this is just for reference, you can place them however you want as long as they **follow the intended functionality of each item**. Use this while reading the guide to understand the role of each item better.
+
+2D reference map seen from the side:
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/15149468/192167430-7e61a792-0de8-4c4f-9c91-fe44dc5fff9f.png" alt="2D reference map seen from the side"/>
+</p>
 
 ***
 
@@ -47,6 +62,8 @@ In SBR there are two teams: The **building team**, and the **racing team**. Each
 - They **cannot** spawn props/vehicles.
 - They are **allowed into the racing track** when the race starts.
 
+**Entering or leaving** certain sections of the map (**zones**) will determine what team a player is in, this is very important because it's a basic gameplay flow that must be standardized.
+
 ***
 
 ## Stages
@@ -58,6 +75,8 @@ The stages are the **different states** the SBR gamemode can be in, they **deter
 Once started these stages **constantly repeat** the same pattern that we call **rounds:**
 
 **Waiting -> Starting -> Racing -> Waiting -> ...**
+
+Stages dictate what happens through the map, and they determine what players can and cannot do. For example, in the **waiting stage** players can't get into the racing track because the gates are closed, but in the **starting stage** the gates are opened and players can start racing.
 
 ***
 
@@ -73,15 +92,15 @@ Every time a player enters a starting zone, they will be put in the **racing tea
 
 Once the race starts, all players inside a starting zone **will be considered part of the race**, and they will be allowed into the racing track during the **starting stage**.
 
-**While in a starting zone on race start:**
+**While in a starting zone during the starting stage:**
 - Players riding a sled will be part of the race.
 - Players without a sled will die.
 - Racers are not allowed to exit the start zone without a sled.
 - Builders are not allowed to enter the start zone.
 
 **Tips:**
-- The starting zone **filters players that have no sled**, make sure that a player has to cross the start zone in order to step into the racing track (leave no gaps), otherwise you could end up with builders in the racing track.
-- Make it clear **where the starting zone is** (visual indicators), players **must know** they are inside of it.
+- Starting zones also **filters players that have no sled** when the gates are opened, so make sure that players **have to cross the start zone** in order to step into the racing track (leave no gaps), otherwise you could end up with builders in the racing track.
+- Make it clear **where each starting zone is** (visual indicators), players **must know** they are inside of it.
 - Make starting zones **big enough** for players to fit themselves and their sleds.
 
 ***
@@ -93,16 +112,16 @@ The finish zone (or finish zones), is what players must touch in order to **fini
 |---|---|---|---|---|---|
 | Finish Zone | Brush TTE | **sbr_finish_zone** | - | Class | trigger |
 
-When a player that is racing touches the finish zone, they will **finish the race**. Soon after they will be teleported back to spawn. Empty sleds that touch the finish zone will also be teleported back to spawn, to be retrieved by their respective owners.
+When a player that is racing touches a finish zone, they will **finish the race**. Soon after, they will be teleported back to spawn. Empty sleds that touch the finish zone will also be teleported back to spawn, to be retrieved by their respective owners.
 
-**When touching the finish zone:**
+**When touching a finish zone:**
 - Racing players will finish the race and be teleported to spawn.
 - Players without a sled will die (you can't finish without a sled).
 - Empty sleds will be teleported to spawn.
 
 **Tips:**
-- The **only way** to finish the race is for the player to **touch the finish zone while inside their sled**. Make sure they can't miss it.
-- Make it clear **where the finish zone is** (visual indicators), it helps people trying to set a record time/speed run a map.
+- The **only way** to finish the race is for the player to **touch a finish zone while riding their sled**. Make sure they can't miss it.
+- Make it clear **where each finish zone is** (visual indicators), it helps people trying to set a record time/speedrun a map.
 - Make finish zones **big enough** for players to fit while inside their sleds. Otherwise they won't be able to finish the race.
 
 ***
@@ -117,13 +136,13 @@ Gates are the **physical barriers** that keep the players from going into the ra
 Gates are only open during the **starting stage**, then they are closed during the whole duration of the race, and during the waiting time after it.
 
 **Tips:**
-- Gates are the **only barrier** that prevent players from stepping on to the racing track when they are not supposed to, make sure that **players can't get past/clip through it**.
+- Gates are the one of the barriers that **prevent players from stepping on to the racing track when they are not supposed to**, make sure that **players can't get past/clip through it**.
 - Make the gates big enough for a sled to fit through.
 
 ***
 
 ## Pushers
-Just as the name suggests, pushers **push the sleds forward once the race starts**, this is necessary to give racers that little help to get moving and into the racing track. You can have as many pushers as you want, but you must have **at least one**.
+Just as the name suggests, pushers **push the sleds forward once the race starts**, this is necessary to give racers that little help to get moving and into the racing track (otherwise they would just stay still at the starting zones). You can have as many pushers as you want, but you must have **at least one**.
 
 | Item | Type | Class | Name | Identified by | Texture |
 |---|---|---|---|---|---|
@@ -133,22 +152,23 @@ Pushers are only enabled during the **starting stage**. Then they are turned off
 
 **Tips:**
 - Make sure that your pushers apply **enough force to get the sleds moving**.
-- Make your pushers are **big enough** to cover all the starting zones. Otherwise players could get stuck in the starting zone and not be able to get out.
+- Make your pushers **cover all the starting zones**. Otherwise players could get stuck in the start zones and not be able to slide into the racing track.
+- A good practice is to **overlap the pushers with the start zones**, so that players can't get stuck in the starting zone.
 
 ***
 
 ## Spawns
 Spawns are the **places where players will be teleported** when finishing the race, or when the race ends. You can have as many spawns as you want, and must have **at least one**. Though I recommend having a minimum of **6 to 8 spawns** so players don't get crammed into a single spawn when finishing the race at the same time.
 
-Spawns have a very interesting **optional** feature. Usually spawns are named `sbr_spawn` and the gamemode doesn't differentiate between them. When it's time to teleport a player it will choose one at random and that's it. But if you want, you can add up to **3 specific spawns** to your map. These spawns are called `sbr_spawn_1`, `sbr_spawn_2` and `sbr_spawn_3` (you can use some, all, or none). And if present they **will be used to teleport the podium finishers** of the current race. So the 1st player will go to `sbr_spawn_1`, the 2nd to `sbr_spawn_2` and so on...
-
 | Item | Type | Class | Name | Identified by | Texture |
 |---|---|---|---|---|---|
 | Spawn | Entity | info_target | **sbr_spawn** | Name | - |
 
+Spawns have a very interesting **optional** feature. Usually spawns are named `sbr_spawn` and the gamemode doesn't differentiate between them, when it's time to teleport a player it will just choose one at random and that's it. But if you want, you can add up to **3 specific spawns** to your map. These spawns are called `sbr_spawn_1`, `sbr_spawn_2` and `sbr_spawn_3` (you can use some, all, or none). And if present they **will be used to teleport the podium finishers** of the current race. So the 1st player will go to `sbr_spawn_1`, the 2nd to `sbr_spawn_2` and so on. This is intended to allow you to give your map more interesting spawns.
+
 **Tips:**
-- Make sure to have enough spawns so sleds don't end up all in the same one when finishing the race.
-- Make use of the specific spawns to give your map a more polished look.
+- Make sure to have enough spawns so sleds don't **end up all in the same one** when finishing the race.
+- Make use of the specific spawns to give your map a **more polished look**.
 - Remember that specific spawns are **optional**, you don't have to use them. And they **don't replace the random spawns**, they are used in addition to them.
 
 ***
@@ -156,11 +176,11 @@ Spawns have a very interesting **optional** feature. Usually spawns are named `s
 ## Map design
 The map design is **up to you**, you can make it as simple or as complex as you want. But there are some things you should keep in mind:
 - The default round time is **90 seconds**, so make sure your map is not too long.
-- Make sure that **players can't get stuck** on the map, specially on the racing track. Keep this in mind when designing things like **ramps and slopes**.
-- Try to keep it competitive, make sure that **players can't get an unfair advantage** by always choosing a specific starting zone/gate.
-- Make it **fun to play**, try to keep the players entertained.
+- Make sure that **players can't get stuck** on the map, especially on the racing track. Keep this in mind when designing things like **ramps and slopes** that are **flat or go uphill**.
+- Try to keep it competitive, make sure that **players can't get an unfair advantage** by always choosing a specific start zone/gate.
+- If your map isn't competitive, **at least try to make it fun**. I recommend adding some **obstacles** or **traps**.
 
-Although the map design is up to you, I recommend you try to keep these things in mind, as they will make your map more enjoyable to play.
+After all, the goal of SBR is to bring back the fun, creativity, and competitiveness of sled racing in Garry's Mod.
 
 ***
 
