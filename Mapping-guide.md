@@ -28,6 +28,7 @@ Creating a map for SBR is quite simple, here's a list of all the things you will
 - Gates
 - Pushers
 - Spawns
+- Lua run (optional)
 
 Because of how Hammer works, some map items are **referenced by their class** in the SBR code, while others are **referenced by their name**. As a general rule, zones are referenced by class, the rest are referenced by name. This is not important to you, but it will make some configurations different from the others, so you just have to keep that in mind.
 
@@ -212,6 +213,36 @@ Spawns have a very interesting **optional** feature. Usually spawns are named `s
 - Make sure to have enough spawns so sleds don't **end up all in the same one** when finishing the race.
 - Make use of the specific spawns to give your map a **more polished look**.
 - Remember that specific spawns are **optional**, you don't have to use them. And they **don't replace the random spawns**, they are used in addition to them.
+
+***
+
+## Lua run (optional)
+Lua run is a **special entity** that allows you to **run Lua code** from within the map. This is useful for **customizing the map** and adding **extra features**. And in our case, we are going to use it to modify the round duration of the map.
+
+| Item | Type | Class | Name | Identified by | Texture |
+|---|---|---|---|---|---|
+| Lua run | Entity | **lua_run** | - | - | - |
+
+SBR uses 3 console variables to control the round duration:
+- **sbr_race_time:** Duration of the **racing stage** (default is 90 seconds)
+- **sbr_start_time:** Duration of the **starting stage** (default is 10 seconds)
+- **sbr_wait_time:** Duration of the **waiting stage** (default is 5 seconds)
+
+Usually the only timing you should modify is the one from the **racing stage**, but if you want to modify the other stages you can do it too. The only thing you need to do is to **add a lua run** to your map, and add a `RunConsoleCommand()` function in the **Code** field of the entity properties, this function will run the console command you specify, and in our case we are going to use it to modify the round duration:
+
+```lua
+-- For example, this code will set the duration of the racing stage to 75 seconds
+RunConsoleCommand("sbr_race_time", "75")
+```
+
+**Flags:**
+The `lua_run` entity has only one flag, and it determines if the Lua code is run when the map loads (and that's exactly what we want), so you will have to check this flag in order for the code to run:
+- Run code on spawn
+
+**Tips:**
+- Remember that modifying the round duration is **optional**, you don't have to do it. But it gives you the **freedom to customize the map** and make it more dynamic.
+- Try to only modify the **racing stage duration**, the other stages are not as important and you shouldn't modify them unless you have a good reason to do so.
+- The Lua run entity is a **very powerful tool**, so make sure you use it **wisely**. You can do a lot of things with it, but you can also break the map/server if you don't know what you are doing.
 
 ***
 
