@@ -1,1 +1,1 @@
-Welcome to the sledbuild-remastered wiki!
+Welcome to the SledBuild Remastered wiki! Here you can find information about the gamemode, how to contribute, and how to create maps for it. If you have any questions, feel free to contact me.
