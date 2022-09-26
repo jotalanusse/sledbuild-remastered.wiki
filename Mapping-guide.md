@@ -236,7 +236,7 @@ RunConsoleCommand("sbr_race_time", "75")
 ```
 
 **Flags:**
-The `lua_run` entity has only one flag, and it determines if the Lua code is run when the map loads (and that's exactly what we want), so you will have to check this flag in order for the code to run:
+The Lua run entity has only one flag, and it determines if the Lua code is run when the map loads (and that's exactly what we want), so you will have to check this flag in order for the code to run:
 - Run code on spawn
 
 **Tips:**
