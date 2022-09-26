@@ -273,16 +273,20 @@ Here are some common issues that you might encounter when making your map, and h
 
 > **Issue:** Pushers are set correctly, but sleds still don't move.
 >
-> **Solution:** Make sure that the direction of the pushers is **towards the racing track**. And that the **force** is **high enough** to get the sleds moving (usually 500 to 1000).
+> **Solution:** Check that the direction of the pushers is **towards the racing track**. And that the **force** is **high enough** to get the sleds moving (usually 500 to 1000).
 
 > **Issue:** Players are stuck in the floor when teleporting back to spawn.
 >
-> **Solution:** Make sure that the **spawn points are high enough** so players don't get stuck.
+> **Solution:** Move the **spawn points high enough** so players don't get stuck inside the floor.
 
 
 > **Issue:** Sleds get stuck throughout the racing track.
 >
 > **Solution:** Make sure that the **racing track is steep enough** so sleds don't get stuck. If you want you can add permanent **pusher/boosters** to help sleds get moving (remember not to name them `sbr_pusher` so they don't get turned off after the starting stage).
+
+> **Issue:** The timings of the map are not working as intended (you get the default values).
+>
+> **Solution:** You probably forgot to check the `Run code on spawn` flag in the Lua run entity. Make sure to check it so the code runs when the map loads.
 
 ***
 
