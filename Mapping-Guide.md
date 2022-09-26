@@ -180,6 +180,12 @@ Just as the name suggests, pushers **push the sleds forward once the race starts
 
 Pushers are only enabled during the **starting stage**. Then they are turned off.
 
+**Flags:**
+For pushers to interact with sleds, they must have **certain flags enabled** in the **flags** tab of the entity properties. The flags that must be enabled are:
+- Pushables
+- Physics Objects
+- Physics Debris
+
 **Tips:**
 - Make sure that your pushers apply **enough force to get the sleds moving**.
 - Make your pushers **cover all the starting zones**. Otherwise players could get stuck in the start zones and not be able to slide into the racing track.
@@ -224,6 +230,30 @@ After all, the goal of SBR is to bring back the fun, creativity, and competitive
 Testing is the **final step** before publishing your map, and it's **very important**. You must test your map to make sure that it works as intended, and that it's fun to play.
 
 SBR has a built in functionality that will let players know if something required for the gamemode **is not present in your map**. Although it will tell you if your are missing something, it won't tell you if something is **badly placed** or **not configured correctly**. So you must test your map to make sure that everything is working as you intend them to.
+
+***
+
+## Common issues
+Here are some common issues that you might encounter when making your map, and how to fix them:
+
+**Issue:** Pushers don't push sleds.
+
+**Solution:** Make sure that the pushers have the **flags** `Pushables`, `Physics Objects` and `Physics Debris` enabled in the **flags** tab of the entity properties.
+
+
+**Issue:** Pushers are set correctly, but sleds still don't move.
+
+**Solution:** Make sure that the direction of the pushers is **towards the racing track**. And that the **force** is **high enough** to get the sleds moving (usually 500 to 1000).
+
+
+**Issue:** Players are stuck in the floor when teleporting back to spawn.
+
+**Solution:** Make sure that the **spawn points are high enough** so players don't get stuck.
+
+
+**Issue:** Sleds get stuck throughout the racing track.
+
+**Solution:** Make sure that the **racing track is steep enough** so sleds don't get stuck. If you want you can add permanent **pusher/boosters** to help sleds get moving (remember not to name them `sbr_pusher` so they don't get turned off after the starting stage).
 
 ***
 
