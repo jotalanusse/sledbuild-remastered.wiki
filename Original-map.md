@@ -15,4 +15,4 @@ There's also a flag called `-final` that according to the [Valve Developer Wiki 
 ***
 
 ## Contributing
-As with everything in this project, I'm open to suggestions and contributions.
+As with everything in this project, I'm open to suggestions and contributions about the map.
