@@ -188,6 +188,7 @@ For pushers to interact with sleds, they must have **certain flags enabled** in 
 - Physics Debris
 
 **Tips:**
+- By default, **trigger push entities are enabled**. Make sure to disable them in the editor so they don't spawn turned on.
 - Make sure that your pushers apply **enough force to get the sleds moving**.
 - Make your pushers **cover all the starting zones**. Otherwise players could get stuck in the start zones and not be able to slide into the racing track.
 - A good practice is to **overlap the pushers with the start zones**, so that players can't get stuck in the starting zone.
