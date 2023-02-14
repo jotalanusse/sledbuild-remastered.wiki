@@ -292,6 +292,6 @@ Here are some common issues that you might encounter when making your map, and h
 ***
 
 ## Final Notes
-Thanks for reading this guide, I hope it was helpful. If you have a map that you want to share, post it in the [mapping section](https://discord.gg/F2h7avd2Vj) of the SBR Discord server!
+Thanks for reading this guide, I hope it was helpful. If you have a map that you want to share, post it in the [mapping section](https://discord.gg/xEKtK5D3HQ) of the SBR Discord server!
 
 If there is something you think should be added to this guide, feel free to let me know. I will be updating this guide as I get more feedback.
