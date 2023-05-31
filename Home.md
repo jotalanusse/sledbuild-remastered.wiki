@@ -5,7 +5,7 @@ Welcome to the SledBuild Remastered wiki! Here you can find information about th
 ### [Mapping guide](https://github.com/jotalanusse/sledbuild-remastered/wiki/Mapping-guide)
 The mapping guide for SBR covers all the basic concepts needed to start creating your own maps for the gamemode. Along with some tips on how to create your first map.
 
-## [Dedicated servers](https://github.com/jotalanusse/sledbuild-remastered/wiki/Dedicated-servers)
+### [Dedicated servers](https://github.com/jotalanusse/sledbuild-remastered/wiki/Dedicated-servers)
 If you need help setting up a dedicated server for SBR you can check out our guide on server setup and best practices.
 
 ### [Contributing](https://github.com/jotalanusse/sledbuild-remastered/wiki/Contributing)
