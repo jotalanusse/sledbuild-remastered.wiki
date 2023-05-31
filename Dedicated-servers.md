@@ -1,0 +1,1 @@
+For help on hosting dedicated servers for SBR a guide on how to do so will be available soon.
